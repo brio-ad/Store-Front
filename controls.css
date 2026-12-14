@@ -1,0 +1,75 @@
+/* Shared type and action styles across storefront templates. */
+body { font-family:Montserrat,Arial,sans-serif; color:#101010 }
+body :is(.cards,.suites,.service-panel,.offer,.plan-columns) :is(h3,h4) {
+  font-weight:600;
+  letter-spacing:0;
+  line-height:1.3;
+}
+body :is(.cards,.suites,.service-panel,.offer) p { font:400 16px/1.55 Montserrat,Arial,sans-serif }
+body .faq-list details p { font-size:16px }
+.site-header nav a[aria-current] { text-decoration-color:#ffe11e; font-weight:600 }
+body .actions,body .product-actions { display:flex;flex-wrap:nowrap;align-items:stretch;gap:clamp(8px,1.5vw,16px) }
+body :is(.actions,.product-actions,.suites,.plan-columns,.bar) :is(a.gold,.button,.actions a,button:disabled),
+body .offer>div:last-child a {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  min-height:48px;
+  padding:12px 24px;
+  border:0;
+  border-radius:4px;
+  background:#ffe11e;
+  color:black;
+  font:600 16px/24px Montserrat,Arial,sans-serif;
+  text-align:center;
+  white-space:normal;
+  box-shadow:none;
+}
+body :is(.actions,.product-actions) :is(a.gold,.button-primary) { min-width:0 }
+body :is(.actions,.product-actions) :is(a:not(.gold,.button-primary),button:disabled,.button-secondary),
+body .offer>div:last-child a:not(.gold,.button-primary) {
+  background:white;
+  border:1px solid #f0f0f0;
+  padding:11px 24px;
+  min-width:0;
+  box-shadow:0 1px 3px #0000000d;
+}
+body .actions button:disabled { color:#646464;cursor:not-allowed }
+body .bar a.gold { padding-inline:16px }
+body .plan-columns a.button-primary,body .offer>div:last-child a.gold {
+  width:min(180px,100%);
+  min-width:0;
+  padding:14px 20px;
+  font-size:18px;
+  line-height:20px;
+  color:#1a1a1a;
+  border-radius:8px;
+}
+body .offer>div:last-child { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100% }
+body .offer>div:last-child :is(a.gold,a:not(.gold,.button-primary)) { width:100%;min-width:0;padding:10px 6px;white-space:normal;line-height:20px }
+body :is(.bar,.actions,.suites,.offer,.plan-columns,.product-actions) :is(a.gold,a.button-primary):hover { background:#f4d400 }
+body :is(.actions,.product-actions,.offer) a:not(.gold,.button-primary):hover { background:#fafafa;box-shadow:inset 0 0 0 1px #aaa }
+body .offer{container-type:inline-size}
+@container (max-width:260px){
+ body .offer>div:last-child :is(a.gold,a:not(.gold,.button-primary)){font-size:14px;padding-inline:3px}
+}
+body :is(a,button,summary,input):focus-visible { outline:3px solid #111;outline-offset:3px;box-shadow:0 0 0 3px white }
+@media(max-width:540px){
+  body :is(.actions,.product-actions)>:is(a.gold,a.button,a:not(.gold,.button-primary),button:disabled){flex:1 1 auto;padding:8px 6px;font-size:14px;line-height:20px;text-wrap:balance}
+  body .actions{width:90%;margin-inline:auto}
+  body .bar a.gold{padding-inline:10px}
+  body .suites a.gold{padding-inline:12px}
+}
+
+body .site-header nav a[aria-current] {font-weight:700}
+body .foot a:focus-visible {outline-color:white;box-shadow:none}
+body .product-page .jump a:focus-visible {outline-offset:-3px}
+@media(forced-colors:active){
+ .plan-columns article[aria-current]{outline:3px solid Highlight;outline-offset:-4px}
+ .jump a[aria-current]{text-decoration:underline}
+}
+@media(max-height:480px){
+ .site-header{position:relative}
+ .product-page .jump{top:0}
+}

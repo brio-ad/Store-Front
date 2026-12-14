@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "uizze.visual-evidence.v1",
+  "scope": "Simplified Brio software product detail pages",
+  "platform": "web",
+  "sources": [
+    { "path": "../build.mjs", "sha256": "CD91C4EE25682FFE3095474B8B98794D85EE65E809C5BE3ED58A919C5950AF9E" },
+    { "path": "../product.css", "sha256": "7099D01CF986C9A8547288BA36599DEC5BF1E0129D96941220C52459DB621A1F" },
+    { "path": "../app.js", "sha256": "4D4A04D18F30D19E4FA1D9C84A611F56F5CD012FA45D9FDE62A3FF28004D6D60" },
+    { "path": "../product-data.mjs", "sha256": "122D96A1E2DDC0D3DB9BE6D87E32769C16809AA444E52509DB021A082CA1D4A7" },
+    { "path": "../site-data.mjs", "sha256": "BA5BB5D1200D88DEC2A5EF71525B92A142995E9D6A34B9F2028B97F9F56353CE" }
+  ],
+  "comparison": "target",
+  "target": {
+    "path": "product-detail-target.png",
+    "kind": "image",
+    "sha256": "CB82EFC42201D87BB997FE81336C05A700DAADE3D47D696A6203F1C1FEC30646",
+    "dimensions": { "width": 1487, "height": 1058 }
+  },
+  "requiredChecks": [
+    { "id": "desktop-layout", "kind": "visual" },
+    { "id": "mobile-layout", "kind": "visual" },
+    { "id": "section-navigation-and-faq", "kind": "interaction" }
+  ],
+  "checks": [
+    {
+      "id": "desktop-layout",
+      "kind": "visual",
+      "status": "blocked",
+      "state": "Microsoft 365 Business Standard hero and section transition",
+      "environment": { "kind": "browser", "name": "Chromium via CUA", "width": 1487, "height": 1058 },
+      "observed": "Rendered and visually compared against the target. The browser tool displayed the screenshot in-session but did not expose a local export path, so a capture could not be added to this receipt.",
+      "artifacts": []
+    },
+    {
+      "id": "mobile-layout",
+      "kind": "visual",
+      "status": "blocked",
+      "state": "Product hero, sticky section navigation, comparison and FAQ at mobile width",
+      "environment": { "kind": "browser", "name": "Chromium via CUA", "width": 390, "height": 844 },
+      "observed": "Rendered and inspected at 390 × 844. The navigation fit, comparison stacked, and FAQ aligned below the sticky navigation. The browser tool did not expose a local screenshot export path.",
+      "artifacts": []
+    },
+    {
+      "id": "section-navigation-and-faq",
+      "kind": "interaction",
+      "status": "blocked",
+      "state": "Section anchor navigation and keyboard FAQ disclosure",
+      "environment": { "kind": "browser", "name": "Chromium via CUA", "width": 390, "height": 844 },
+      "steps": ["Selected the Pricing & Comparison anchor and checked the current-section state.", "Selected FAQs and confirmed the settled anchor and active state.", "Pressed Enter on the first FAQ summary and confirmed it expanded."],
+      "observed": "The section links and FAQ keyboard behavior worked. A persistent screenshot artifact was unavailable from the browser tool, so this receipt does not claim a completed artifact-backed interaction check.",
+      "artifacts": []
+    }
+  ],
+  "unresolved": [
+    "Browser-preview screenshots were inspected in-session but could not be saved locally through the available browser API; the visual checks remain blocked for receipt integrity."
+  ]
+}
